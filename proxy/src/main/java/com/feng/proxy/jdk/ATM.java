@@ -14,7 +14,7 @@ public class ATM implements InvocationHandler {
         // 调用真实对象的方法
         Object result = method.invoke(realSubject, args);
         // 在调用目标方法后记录日志
-        System.out.println("【proxy】运行前： " + method.getName());
+        System.out.println("【proxy】运行后： " + method.getName());
         return result;
     }
 }
