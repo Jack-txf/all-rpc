@@ -6,15 +6,16 @@ import com.feng.service.UserService;
 
 public class ClientMain {
     public static void main(String[] args) {
-        long start = System.currentTimeMillis();
+
         // 创建一个代理的对象
         UserService service = new UserServiceProxy();
-        // 模拟本地调用方法, 查看结果
-        User user = service.getUserInfo(123456L);
-        System.out.println(user);
-        long end = System.currentTimeMillis();
-
-        System.out.println("rpc执行耗时：" + (end - start));
+        for ( int i = 1; i <= 10; ++i ) {
+            long start = System.currentTimeMillis();
+            // 模拟本地调用方法, 查看结果
+            User user = service.getUserInfo(123456L + i);
+            System.out.println(user);
+            System.out.println("rpc执行耗时：" + (System.currentTimeMillis() - start));
+        }
     }
 
 }
