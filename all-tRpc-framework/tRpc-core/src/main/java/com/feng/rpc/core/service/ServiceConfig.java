@@ -6,8 +6,8 @@ package com.feng.rpc.core.service;
 public class ServiceConfig<T> {
     // 接口的类型
     private Class<?> interfaceProvider;
-    private Object ref;
-    private String group = "default";
+    private Object ref; // 真实对象
+    private String group = "default"; // 分组
     
     public Class<?> getInterface() {
      return interfaceProvider;

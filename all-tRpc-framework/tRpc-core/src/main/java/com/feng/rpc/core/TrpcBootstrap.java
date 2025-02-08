@@ -3,6 +3,7 @@ package com.feng.rpc.core;
 import com.feng.rpc.core.config.RpcConfiguration;
 import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
+import com.feng.rpc.core.service.ReferenceConfig;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -30,6 +31,11 @@ public class TrpcBootstrap {
         configuration.setAppName(appName);
         return this;
     }
+    ///  设置组名
+    public TrpcBootstrap group(String group) {
+        this.getConfiguration().setGroup(group);
+        return this;
+    }
 
     /**
      *  2. 设置注册中心是哪个
@@ -45,5 +51,25 @@ public class TrpcBootstrap {
     public TrpcBootstrap loadBalancer(LoadBalancer loadBalancer) {
         //configuration.setLoadBalancer(loadBalancer);
         return this;
+    }
+
+    /**
+     * end. 服务启动
+     */
+    public void start() {
+    }
+
+    /// ==================================================  消费方
+    public TrpcBootstrap reference(ReferenceConfig<?> reference) {
+        // 在这个方法里我们是否可以拿到相关的配置项-注册中心
+        // reference传进来把我们的一些信息设置进去----------
+        // 1、reference需要一个注册中心, 分组信息
+        reference.setRegistry(configuration.getRegistryConfig().getRegistry());
+        reference.setGroup(getConfiguration().getGroup());
+        return this;
+    }
+
+    private RpcConfiguration getConfiguration() {
+        return configuration;
     }
 }
