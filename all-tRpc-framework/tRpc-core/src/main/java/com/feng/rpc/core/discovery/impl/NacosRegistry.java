@@ -1,5 +1,6 @@
 package com.feng.rpc.core.discovery.impl;
 
+import com.feng.rpc.common.Constant;
 import com.feng.rpc.common.utils.NetUtils;
 import com.feng.rpc.common.utils.zookeeper.ZookeeperNode;
 import com.feng.rpc.common.utils.zookeeper.ZookeeperUtil;
