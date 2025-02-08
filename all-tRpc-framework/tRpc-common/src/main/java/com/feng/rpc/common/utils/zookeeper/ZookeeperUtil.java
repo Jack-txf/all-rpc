@@ -20,7 +20,7 @@ public class ZookeeperUtil {
         return createZookeeper(Constant.ZK_CONNECT_PATH, Constant.ZK_TIME_OUT);
     }
 
-    private static ZooKeeper createZookeeper(String connectPath, int timeout) {
+    public static ZooKeeper createZookeeper(String connectPath, int timeout) {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         try {
             // 创建zookeeper实例，建立连接
