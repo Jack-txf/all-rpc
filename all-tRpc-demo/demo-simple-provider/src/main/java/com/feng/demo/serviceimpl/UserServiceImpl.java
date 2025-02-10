@@ -2,12 +2,14 @@ package com.feng.demo.serviceimpl;
 
 import com.feng.demo.api.UserService;
 import com.feng.demo.model.User;
+import com.feng.rpc.common.annotation.TrpcApi;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.Arrays;
 import java.util.List;
 
 @Slf4j
+@TrpcApi
 public class UserServiceImpl implements UserService {
     @Override
     public List<User> getUserByName(String name) {

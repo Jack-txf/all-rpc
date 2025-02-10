@@ -10,6 +10,8 @@ public class ProviderApplication {
                 .appName("user-provider")
                 // 配置注册中心
                 .registry(new RegistryConfig("zookeeper://127.0.0.1:2181"))
+                // 扫描包下的类，然后批量发布接口
+                .scan("com.feng.demo")
                 // 启动服务
                 .start();
     }

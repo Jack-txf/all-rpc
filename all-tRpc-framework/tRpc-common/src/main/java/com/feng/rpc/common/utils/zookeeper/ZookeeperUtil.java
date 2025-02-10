@@ -27,15 +27,40 @@ public class ZookeeperUtil {
             final ZooKeeper zooKeeper = new ZooKeeper(connectPath, timeout, event -> {
                 // 只有连接成功才放行
                 if (event.getState() == Watcher.Event.KeeperState.SyncConnected) {
-                    log.debug("客户端已经连接成功。");
+                    log.info("【ZooKeeper客户端已经连接成功。】");
                     countDownLatch.countDown();
                 }
             });
             countDownLatch.await();
+            // 连接成功就创建根节点，检查是否存在rpc根节点  /tprc-metadata/providers  &&  /tprc-metadata/consumers
+            createRoot(zooKeeper);
             return zooKeeper;
         } catch (IOException | InterruptedException e) {
-            log.error("创建zookeeper实例时发生异常：",e);
+            log.info("创建zookeeper实例时发生异常：",e);
             throw new ZookeeperException("创建zookeeper实例时发生异常");
+        }
+    }
+
+    private static void createRoot( ZooKeeper zooKeeper) {
+        try {
+            if (zooKeeper.exists("/tprc-metadata", false) == null) {
+                createNode(zooKeeper, new ZookeeperNode("/tprc-metadata", null), event -> {
+                    log.info("创建根节点【/tprc-metadata】成功");
+                }, CreateMode.PERSISTENT);
+            }
+            if (zooKeeper.exists(Constant.BASE_PROVIDERS_PATH, false) == null) {
+                createNode(zooKeeper, new ZookeeperNode(Constant.BASE_PROVIDERS_PATH, null), event -> {
+                    log.info("创建提供者节点【{}】成功",Constant.BASE_PROVIDERS_PATH);
+                }, CreateMode.PERSISTENT);
+            }
+            if (zooKeeper.exists(Constant.BASE_CONSUMERS_PATH, false) == null) {
+                createNode(zooKeeper, new ZookeeperNode(Constant.BASE_CONSUMERS_PATH, null), event -> {
+                    log.info("创建消费者节点【{}】成功",Constant.BASE_CONSUMERS_PATH);
+                }, CreateMode.PERSISTENT);
+            }
+        } catch (KeeperException | InterruptedException e) {
+            log.error( "创建trpc-zookeeper根节点时发生异常：",e);
+            throw new RuntimeException(e);
         }
     }
 
