@@ -5,6 +5,6 @@ public class Constant {
     public static final int ZK_TIME_OUT = 10000;
 
     // 服务提供者在zk上注册的路径
-    public static final String BASE_PROVIDERS_PATH = "/tprc-metadata/providers";
-    public static final String BASE_CONSUMERS_PATH = "/tprc-metadata/consumers";
+    public static final String BASE_PROVIDERS_PATH = "/trpc-metadata/providers";
+    public static final String BASE_CONSUMERS_PATH = "/trpc-metadata/consumers";
 }

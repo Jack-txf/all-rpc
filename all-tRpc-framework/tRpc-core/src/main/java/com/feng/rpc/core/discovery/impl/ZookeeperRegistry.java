@@ -53,7 +53,7 @@ public class ZookeeperRegistry extends AbstractRegistry {
             ZookeeperNode zookeeperNode = new ZookeeperNode(node,null);
             ZookeeperUtil.createNode(zooKeeper, zookeeperNode, null, CreateMode.EPHEMERAL);
         }
-        log.info("服务{}，已经被注册",service.getInterface().getName());
+        log.info("服务{}，注册ok",service.getInterface().getName());
     }
     
     /**
@@ -64,23 +64,21 @@ public class ZookeeperRegistry extends AbstractRegistry {
     @Override
     public List<InetSocketAddress> lookup(String serviceName,String group) {
         // 1、找到服务对应的节点
-        //String serviceNode = Constant.BASE_PROVIDERS_PATH + "/" + serviceName + "/" +group;
-        //
-        //// 2、从zk中获取他的子节点, 192.168.12.123:2151
-        //List<String> children = ZookeeperUtil.getChildren(zooKeeper, serviceNode,new UpAndDownWatcher());
-        //// 获取了所有的可用的服务列表
-        //List<InetSocketAddress> inetSocketAddresses = children.stream().map(ipString -> {
-        //    String[] ipAndPort = ipString.split(":");
-        //    String ip = ipAndPort[0];
-        //    int port = Integer.parseInt(ipAndPort[1]);
-        //    return new InetSocketAddress(ip, port);
-        //}).toList();
-        //
-        //if(inetSocketAddresses.size() == 0){
-        //    throw new DiscoveryException("未发现任何可用的服务主机.");
-        //}
-        //
-        //return inetSocketAddresses;
-        return null;
+        String serviceNode = Constant.BASE_PROVIDERS_PATH + "/" + serviceName + "/" +group;
+
+        // TODO 2、从zk中获取他的子节点, 192.168.12.123:2151 ----------- 动态感知上下线
+        List<String> children = ZookeeperUtil.getChildren(zooKeeper, serviceNode, null);
+        // 获取了所有的可用的服务列表
+        List<InetSocketAddress> inetSocketAddresses = children.stream().map(ipString -> {
+           String[] ipAndPort = ipString.split(":");
+           String ip = ipAndPort[0];
+           int port = Integer.parseInt(ipAndPort[1]);
+           return new InetSocketAddress(ip, port);
+        }).toList();
+
+        if(inetSocketAddresses.isEmpty()){
+           throw new DiscoveryException("未发现任何可用的服务主机.");
+        }
+        return inetSocketAddresses;
     }
 }

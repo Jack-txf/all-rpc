@@ -6,9 +6,12 @@ import com.feng.rpc.core.channelhandler.TrpcResponseEncoder;
 import com.feng.rpc.core.config.RpcConfiguration;
 import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
+import com.feng.rpc.core.protocol.TrpcRequest;
 import com.feng.rpc.core.service.ReferenceConfig;
 import com.feng.rpc.core.service.ServiceConfig;
 import io.netty.bootstrap.ServerBootstrap;
+import io.netty.channel.Channel;
+import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
@@ -19,8 +22,10 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.net.InetSocketAddress;
 import java.net.URL;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.jar.JarFile;
 import java.util.stream.Collectors;
@@ -29,8 +34,15 @@ import java.util.stream.Collectors;
 public class TrpcBootstrap {
     // 单例，每个应用程序只有一个
     private static final TrpcBootstrap trpcBootstrap = new TrpcBootstrap();
+    /// ======================================================
     // 维护已经发布且暴露的服务列表 key-> interface的全限定名  value -> ServiceConfig
     public static final Map<String, ServiceConfig<?>> SERVERS_LIST = new ConcurrentHashMap<>(16);
+    public static final ThreadLocal<TrpcRequest> REQUEST_THREAD_LOCAL = new ThreadLocal<>();
+    // 连接的缓存,如果使用InetSocketAddress这样的类做key，一定要看他有没有重写equals方法和toString方法
+    public final static Map<InetSocketAddress, Channel> CHANNEL_CACHE = new ConcurrentHashMap<>(16);
+    // 定义全局的对外挂起的 completableFuture
+    public final static Map<Long, CompletableFuture<Object>> PENDING_REQUEST = new ConcurrentHashMap<>(128);
+    /// ======================================================
     // 配置
     private final RpcConfiguration configuration;
     // 构造器私有化
@@ -198,7 +210,7 @@ public class TrpcBootstrap {
                         @Override
                         protected void initChannel(SocketChannel socketChannel) throws Exception {
                             // 是核心，我们需要添加很多入站和出站的handler
-                            socketChannel.pipeline().addLast(new LoggingHandler())
+                            socketChannel.pipeline().addLast(new LoggingHandler()) // 打印日志
                                 .addLast(new TrpcRequestDecoder())  // 请求过来，需要解码
                                 // 根据请求进行方法调用
                                 //.addLast(new MethodCallHandler())
@@ -207,7 +219,9 @@ public class TrpcBootstrap {
                         }
                     });
             // 4.绑定端口
-            bootstrap.bind(configuration.getPort()).sync();
+            ChannelFuture channelFuture = bootstrap.bind(configuration.getPort()).sync();
+            // 5.关闭
+            channelFuture.channel().closeFuture().sync();
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         } finally {
@@ -225,7 +239,7 @@ public class TrpcBootstrap {
         return this;
     }
 
-    private RpcConfiguration getConfiguration() {
+    public RpcConfiguration getConfiguration() {
         return configuration;
     }
 

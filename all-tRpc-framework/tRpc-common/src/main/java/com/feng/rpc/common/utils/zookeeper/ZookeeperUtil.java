@@ -43,9 +43,9 @@ public class ZookeeperUtil {
 
     private static void createRoot( ZooKeeper zooKeeper) {
         try {
-            if (zooKeeper.exists("/tprc-metadata", false) == null) {
-                createNode(zooKeeper, new ZookeeperNode("/tprc-metadata", null), event -> {
-                    log.info("创建根节点【/tprc-metadata】成功");
+            if (zooKeeper.exists("/trpc-metadata", false) == null) {
+                createNode(zooKeeper, new ZookeeperNode("/trpc-metadata", null), event -> {
+                    log.info("创建根节点【/trpc-metadata】成功");
                 }, CreateMode.PERSISTENT);
             }
             if (zooKeeper.exists(Constant.BASE_PROVIDERS_PATH, false) == null) {

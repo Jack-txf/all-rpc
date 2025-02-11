@@ -1,7 +1,10 @@
 package com.feng.rpc.core.config;
 
+import com.feng.rpc.common.utils.IdGenerator;
 import com.feng.rpc.core.discovery.RegistryConfig;
+import com.feng.rpc.core.enumeration.RequestType;
 import lombok.Data;
+import lombok.Getter;
 
 import java.net.SocketAddress;
 import java.util.Map;
@@ -29,7 +32,8 @@ public class RpcConfiguration {
     private String compressType = "gzip";
 
     // 配置信息-->id发射器
-    //public IdGenerator idGenerator = new IdGenerator(1, 2);
+    @Getter
+    public IdGenerator idGenerator = new IdGenerator(1, 2);
 
     // 配置信息-->负载均衡策略
     //private LoadBalancer loadBalancer = new RoundRobinLoadBalancer();
