@@ -40,7 +40,7 @@ public class CompressFactory {
     public static ObjectWrapper<Compressor> getCompressor(byte serializeCode) {
         ObjectWrapper<Compressor> compressorObjectWrapper = COMPRESSOR_CACHE.get(serializeCode);
         if ((compressorObjectWrapper == null)){
-            log.error("未找到您配置的编号为【{}】的压缩算法，默认选用gzip算法。",serializeCode);
+            log.warn("未找到您配置的编号为【{}】的压缩算法，默认选用gzip算法。",serializeCode);
             return COMPRESSOR_CACHE.get("gzip");
         }
         return compressorObjectWrapper;

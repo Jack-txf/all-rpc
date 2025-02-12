@@ -1,6 +1,7 @@
 package com.feng.rpc.core;
 
 import com.feng.rpc.common.annotation.TrpcApi;
+import com.feng.rpc.core.channelhandler.MethodCallHandler;
 import com.feng.rpc.core.channelhandler.TrpcRequestDecoder;
 import com.feng.rpc.core.channelhandler.TrpcResponseEncoder;
 import com.feng.rpc.core.config.RpcConfiguration;
@@ -213,7 +214,7 @@ public class TrpcBootstrap {
                             socketChannel.pipeline().addLast(new LoggingHandler()) // 打印日志
                                 .addLast(new TrpcRequestDecoder())  // 请求过来，需要解码
                                 // 根据请求进行方法调用
-                                //.addLast(new MethodCallHandler())
+                                .addLast(new MethodCallHandler())
                                 .addLast(new TrpcResponseEncoder()) // 响应回去，需要编码
                             ;
                         }

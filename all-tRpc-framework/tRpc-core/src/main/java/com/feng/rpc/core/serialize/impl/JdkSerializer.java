@@ -2,9 +2,13 @@ package com.feng.rpc.core.serialize.impl;
 
 import com.feng.rpc.common.exception.SerializeException;
 import com.feng.rpc.core.serialize.Serializer;
+import com.feng.rpc.core.serialize.User;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * @version 1.0

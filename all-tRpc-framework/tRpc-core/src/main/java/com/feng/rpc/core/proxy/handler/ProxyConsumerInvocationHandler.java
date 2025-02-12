@@ -89,40 +89,30 @@ public class ProxyConsumerInvocationHandler implements InvocationHandler {
             log.info("获取了和【{}】建立的连接通道,准备发送数据.", address);
         }
 
-        // TODO 5.发送请求，得到结果 --- 同步
-        Object res = null;
-        ChannelFuture syncFuture = channel.writeAndFlush(trpcRequest).await();
-        if(syncFuture.isDone()){
-           res = syncFuture.getNow();
-           log.info("【-----------------响应结果！！！！】 {}", res);
-        } else if( !syncFuture.isSuccess() ){
-           // 需要捕获异常,可以捕获异步任务中的异常
-           Throwable cause = syncFuture.cause();
-           throw new RuntimeException(cause);
-        }
-
-        // 6.发送请求，得到结果 --- 异步
-        // CompletableFuture<Object> completableFuture = new CompletableFuture<>();
-        // TrpcBootstrap.PENDING_REQUEST.put(trpcRequest.getRequestId(), completableFuture);
-        // // 这里 writeAndFlush 写出一个请求，这个请求的实例就会进入pipeline执行出站的一系列操作
-        // // 我们可以想象得到，第一个出站程序一定是将 trpcRequest --> 二进制的报文 【请求编码器】
-        // channel.writeAndFlush(trpcRequest).addListener((ChannelFutureListener) promise -> {
-        //     // 当前的promise将来返回的结果是什么，writeAndFlush的返回结果
-        //     // 一旦数据被写出去，这个promise也就结束了
-        //     // 但是我们想要的是什么？  服务端给我们的返回值，所以这里处理completableFuture是有问题的
-        //     // 是不是应该将 completableFuture 挂起并且暴露，并且在得到服务提供方的响应的时候调用complete方法
-        //     //                    if(promise.isDone()){
-        //     //                        completableFuture.complete(promise.getNow());
-        //     //                    }
-        //     // 只需要处理以下异常就行了
-        //     if (!promise.isSuccess()) {
-        //         completableFuture.completeExceptionally(promise.cause());
-        //     }
-        // });
+        // 5.发送请求，得到结果 --- 异步
+        CompletableFuture<Object> completableFuture = new CompletableFuture<>();
+        // 将 completableFuture 暴露出去
+        TrpcBootstrap.PENDING_REQUEST.put(trpcRequest.getRequestId(), completableFuture);
+        // 这里 writeAndFlush 写出一个请求，这个请求的实例就会进入pipeline执行出站的一系列操作
+        // 我们可以想象得到，第一个出站程序一定是将 trpcRequest --> 二进制的报文 【请求编码器】
+        channel.writeAndFlush(trpcRequest).addListener((ChannelFutureListener) promise -> {
+            // 当前的promise将来返回的结果是什么，writeAndFlush的返回结果
+            // 一旦数据被写出去，这个promise也就结束了
+            // 但是我们想要的是什么？  服务端给我们的返回值，所以这里处理completableFuture是有问题的
+            // 是不是应该将 completableFuture 挂起并且暴露，并且在得到服务提供方的响应的时候调用complete方法
+            //                    if(promise.isDone()){
+            //                        completableFuture.complete(promise.getNow());
+            //                    }
+            // 只需要处理以下异常就行了
+            if (!promise.isSuccess()) {
+                completableFuture.completeExceptionally(promise.cause());
+            }
+        });
         //==============================
-        // 7、清理threadLocal
+        // 6.清理threadLocal
         TrpcBootstrap.REQUEST_THREAD_LOCAL.remove();
-
+        // 7.拿响应结果
+        Object res = completableFuture.get(10, TimeUnit.SECONDS);
         return res;
     }
 
@@ -131,29 +121,25 @@ public class ProxyConsumerInvocationHandler implements InvocationHandler {
         Channel channel = TrpcBootstrap.CHANNEL_CACHE.get(address);
         // 2、拿不到就去建立连接
         if (channel == null) {
-            String hostAddress = address.getAddress().getHostAddress();
-            int port = address.getPort();
-            System.out.println(hostAddress + ":" + port);
-
             // await 方法会阻塞，会等待连接成功在返回，netty还提供了异步处理的逻辑
             // sync和await都是阻塞当前线程，获取返回值（连接的过程是异步的，发生数据的过程是异步的）
             // 如果发生了异常，sync会主动在主线程抛出异常，await不会，异常在子线程中处理需要使用future中处理
             //                    channel = NettyBootstrapInitializer.getBootstrap()
             //                        .connect(address).await().channel();
-
             // 使用addListener执行的异步操作
             CompletableFuture<Channel> channelFuture = new CompletableFuture<>();
             // NettyBootstrapInitializer.getBootstrap().connect(address).addListener(
-            NettyBootstrapInitializer.getBootstrap().connect(hostAddress, port).addListener(
+            NettyBootstrapInitializer.getBootstrap().connect(address).addListener(
                     (ChannelFutureListener) promise -> {
-                        System.out.println("【promise】" + promise);
-                        if (promise.isDone()) {
+                        log.info("【promise】: {}", promise);
+                        if (promise.isSuccess()) {
                             // 异步的，我们已经完成
                             if (log.isInfoEnabled()) {
                                 log.info("已经和【{}】成功建立了连接。", address);
                             }
                             channelFuture.complete(promise.channel());
                         } else if (!promise.isSuccess()) {
+                            log.error("【有问题！】");
                             channelFuture.completeExceptionally(promise.cause());
                         }
                     }

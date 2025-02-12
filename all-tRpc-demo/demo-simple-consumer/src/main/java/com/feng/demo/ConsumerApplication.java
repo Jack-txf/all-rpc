@@ -25,10 +25,19 @@ public class ConsumerApplication {
 
         UserService userService = reference.get();
         System.out.println("=======================================");
-        List<User> users = userService.getUserByName("田小锋qqqq");
-        System.out.println("【rpc调用结果=============】");
-        for (User user : users) {
-            System.out.println(user);
+        for (int i = 0; i < 10; i++) {
+            System.out.println("【rpc调用开始=============】");
+            // 开始时间
+            long start = System.currentTimeMillis();
+            List<User> users = userService.getUserByName("田小锋q" + i);
+            for (User user : users) {
+                System.out.println(user);
+            }
+            // 结束时间
+            long end = System.currentTimeMillis();
+            System.out.println("rpc执行耗时：" + (end - start));
+            System.out.println("【rpc调用=============结束-----】");
         }
+
     }
 }

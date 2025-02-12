@@ -5,6 +5,7 @@ import com.feng.rpc.common.exception.DiscoveryException;
 import com.feng.rpc.common.utils.NetUtils;
 import com.feng.rpc.common.utils.zookeeper.ZookeeperNode;
 import com.feng.rpc.common.utils.zookeeper.ZookeeperUtil;
+import com.feng.rpc.core.TrpcBootstrap;
 import com.feng.rpc.core.discovery.AbstractRegistry;
 import com.feng.rpc.core.service.ServiceConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -47,8 +48,7 @@ public class ZookeeperRegistry extends AbstractRegistry {
         // 服务提供方的端口一般自己设定，我们还需要一个获取ip的方法
         // ip我们通常是需要一个局域网ip，不是127.0.0.1,也不是ipv6
         // 192.168.12.121
-        //String node = parentNode + "/" + NetUtils.getIp() + ":" + YrpcBootstrap.getInstance().getConfiguration().getPort();
-        String node = parentNode + "/" + NetUtils.getIp() + ":" + 9999;
+        String node = parentNode + "/" + NetUtils.getIp() + ":" + TrpcBootstrap.getInstance().getConfiguration().getPort();
         if(!ZookeeperUtil.exists(zooKeeper,node,null)){
             ZookeeperNode zookeeperNode = new ZookeeperNode(node,null);
             ZookeeperUtil.createNode(zooKeeper, zookeeperNode, null, CreateMode.EPHEMERAL);

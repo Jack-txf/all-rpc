@@ -58,28 +58,20 @@ public class TrpcResponseDecoder extends LengthFieldBasedFrameDecoder {
         if(version > MessageFormatConstant.VERSION){
             throw new RuntimeException("获得的请求版本不被支持。");
         }
-
         // 3、解析头部的长度
         short headLength = byteBuf.readShort();
-
         // 4、解析总长度
         int fullLength = byteBuf.readInt();
-
         // 5、请求类型
         byte responseCode = byteBuf.readByte();
-
         // 6、序列化类型
         byte serializeType = byteBuf.readByte();
-
         // 7、压缩类型
         byte compressType = byteBuf.readByte();
-
         // 8、请求id
         long requestId = byteBuf.readLong();
-
         // 9、时间戳
         long timeStamp = byteBuf.readLong();
-
         // 我们需要封装
         TrpcResponse trpcRequest = new TrpcResponse();
         trpcRequest.setCode(responseCode);
@@ -87,22 +79,18 @@ public class TrpcResponseDecoder extends LengthFieldBasedFrameDecoder {
         trpcRequest.setSerializeType(serializeType);
         trpcRequest.setRequestId(requestId);
         trpcRequest.setTimeStamp(timeStamp);
-
         // todo 心跳请求没有负载，此处可以判断并直接返回
 //        if( requestType == RequestType.HEART_BEAT.getId()){
 //            return yrpcRequest;
 //        }
-
         int bodyLength = fullLength - headLength;
         byte[] payload = new byte[bodyLength];
         byteBuf.readBytes(payload);
-
         if(payload.length > 0) {
             // 有了字节数组之后就可以解压缩，反序列化
             // 1、解压缩
             Compressor compressor = CompressFactory.getCompressor(compressType).getImpl();
             payload = compressor.decompress(payload);
-
             // 2、反序列化
             Serializer serializer = SerializerFactory
                     .getSerializer(trpcRequest.getSerializeType()).getImpl();

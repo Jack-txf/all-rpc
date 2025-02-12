@@ -60,7 +60,7 @@ public class TrpcRequestEncoder extends MessageToByteEncoder<TrpcRequest> {
             Compressor compressor = CompressFactory.getCompressor(trpcRequest.getCompressType()).getImpl();
             body = compressor.compress(body);
         }
-        if (body != null) {
+        if (body != null && body.length > 0) {
             byteBuf.writeBytes(body);
         }
         int bodyLength = body == null ? 0 : body.length;
@@ -77,7 +77,6 @@ public class TrpcRequestEncoder extends MessageToByteEncoder<TrpcRequest> {
         if (log.isInfoEnabled()) {
             log.info("请求【{}】已经完成报文的编码。", trpcRequest.getRequestId());
         }
-
     }
     
 }
