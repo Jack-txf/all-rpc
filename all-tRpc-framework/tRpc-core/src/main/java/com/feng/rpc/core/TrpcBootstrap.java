@@ -41,6 +41,8 @@ public class TrpcBootstrap {
     public static final ThreadLocal<TrpcRequest> REQUEST_THREAD_LOCAL = new ThreadLocal<>();
     // 连接的缓存,如果使用InetSocketAddress这样的类做key，一定要看他有没有重写equals方法和toString方法
     public final static Map<InetSocketAddress, Channel> CHANNEL_CACHE = new ConcurrentHashMap<>(16);
+    // 缓存请求的响应时间，用于排序
+    public final static TreeMap<Long, Channel> ANSWER_TIME_CHANNEL_CACHE = new TreeMap<>();
     // 定义全局的对外挂起的 completableFuture
     public final static Map<Long, CompletableFuture<Object>> PENDING_REQUEST = new ConcurrentHashMap<>(128);
     /// ======================================================

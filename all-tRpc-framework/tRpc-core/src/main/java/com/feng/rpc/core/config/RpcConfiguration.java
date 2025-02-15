@@ -3,6 +3,8 @@ package com.feng.rpc.core.config;
 import com.feng.rpc.common.utils.IdGenerator;
 import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.enumeration.RequestType;
+import com.feng.rpc.core.loadbalancer.LoadBalancer;
+import com.feng.rpc.core.loadbalancer.impl.RoundRobinLoadBalancer;
 import lombok.Data;
 import lombok.Getter;
 
@@ -36,7 +38,7 @@ public class RpcConfiguration {
     public IdGenerator idGenerator = new IdGenerator(1, 2);
 
     // 配置信息-->负载均衡策略
-    //private LoadBalancer loadBalancer = new RoundRobinLoadBalancer();
+    private LoadBalancer loadBalancer = new RoundRobinLoadBalancer();
 
     // 为每一个ip配置一个限流器
     //private final Map<SocketAddress, RateLimiter> everyIpRateLimiter = new ConcurrentHashMap<>(16);

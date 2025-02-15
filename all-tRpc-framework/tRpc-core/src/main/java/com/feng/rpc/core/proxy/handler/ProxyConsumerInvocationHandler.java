@@ -70,10 +70,16 @@ public class ProxyConsumerInvocationHandler implements InvocationHandler {
         // 2、将请求存入本地线程，需要在合适的时候remove
         TrpcBootstrap.REQUEST_THREAD_LOCAL.set(trpcRequest);
 
-        //TODO 3.发现服务，从注册中心拉取一个服务 ------- 负载均衡、熔断
+        //TODO 3.发现服务，从注册中心拉取一个服务 ------- 熔断
         // InetSocketAddress address = TrpcBootstrap.getInstance()
         //         .getConfiguration().getLoadBalancer().selectServiceAddress(interfaceRef.getName(),group);
-        InetSocketAddress address = registry.lookup(interfaceRef.getName(), group).get(0);
+        // InetSocketAddress address = registry.lookup(interfaceRef.getName(), group).get(0); // 这个只是拿到第一个
+
+        // 采用负载均衡拿到address
+        InetSocketAddress address = TrpcBootstrap.getInstance().getConfiguration()
+                .getLoadBalancer().selectServiceAddress(interfaceRef.getName(), group);
+
+
         if (log.isInfoEnabled()) {
             log.info("服务调用方，发现了服务【{}】的可用主机【{}】.",
                     interfaceRef.getName(), address);
