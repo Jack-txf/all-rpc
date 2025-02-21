@@ -17,7 +17,7 @@ public class ReferenceConfig<T> {
     private String group;
 
     /**
-     * 代理设计模式，生成一个api接口的代理对象，helloYrpc.sayHi("你好");
+     * 代理设计模式
      * @return 代理对象
      */
     public T get() {
