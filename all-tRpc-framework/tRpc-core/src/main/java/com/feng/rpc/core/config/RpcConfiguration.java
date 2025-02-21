@@ -27,7 +27,7 @@ public class RpcConfiguration {
     // 配置信息-->注册中心
     private RegistryConfig registryConfig = new RegistryConfig("zookeeper://127.0.0.1:2181");
 
-    // 配置信息-->序列化协议
+    // 配置信息-->序列化协议 默认支持 [ jdk, json, hessian ]
     private String serializeType = "jdk";
 
     // 配置信息-->压缩使用的协议

@@ -33,7 +33,8 @@ public abstract class AbstractLoadBalancer implements LoadBalancer{
     }
     @Override
     public void reLoadBalance(String serviceName, List<InetSocketAddress> addresses) {
-
+        // 我们可以根据新的服务列表生成新的selector
+        cache.put(serviceName,getSelector(addresses));
     }
 
     /**

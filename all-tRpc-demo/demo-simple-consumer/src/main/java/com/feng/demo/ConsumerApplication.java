@@ -21,6 +21,8 @@ public class ConsumerApplication {
         TrpcBootstrap.getInstance()
                 .appName("user-consumer")
                 .registry(new RegistryConfig("zookeeper://127.0.0.1:2181"))
+                .serializeType("jdk")
+                .compress("gzip")
                 .reference(reference);
 
         UserService userService = reference.get();

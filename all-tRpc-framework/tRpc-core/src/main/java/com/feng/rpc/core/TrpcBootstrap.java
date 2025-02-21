@@ -88,6 +88,32 @@ public class TrpcBootstrap {
         return this;
     }
 
+    /**
+     * 4. 设置序列化方式
+     * @param serializeType 序列化方式
+     * @return
+     */
+    public TrpcBootstrap serializeType(String serializeType) {
+        configuration.setSerializeType(serializeType);
+        if (log.isInfoEnabled()) {
+            log.info("配置了使用的序列化的方式为【{}】.", serializeType);
+        }
+        return this;
+    }
+
+    /**
+     * 5. 设置压缩方式
+     * @param compressType 压缩方式
+     * @return
+     */
+    public TrpcBootstrap compress(String compressType) {
+        configuration.setCompressType(compressType);
+        if (log.isInfoEnabled()) {
+            log.info("配置了使用的压缩方式为【{}】.", compressType);
+        }
+        return this;
+    }
+
     /// ============================================================================================服务提供方
     /**
      * 4. 设置扫描包---- 提供者
@@ -245,6 +271,7 @@ public class TrpcBootstrap {
     public RpcConfiguration getConfiguration() {
         return configuration;
     }
+
 
 
 }
