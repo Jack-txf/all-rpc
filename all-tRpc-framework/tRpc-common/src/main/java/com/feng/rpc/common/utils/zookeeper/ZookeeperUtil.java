@@ -32,7 +32,7 @@ public class ZookeeperUtil {
                 }
             });
             countDownLatch.await();
-            // 连接成功就创建根节点，检查是否存在rpc根节点  /tprc-metadata/providers  &&  /tprc-metadata/consumers
+            // 连接成功就创建根节点，检查是否存在rpc根节点  /trpc-metadata/providers  &&  /trpc-metadata/consumers
             createRoot(zooKeeper);
             return zooKeeper;
         } catch (IOException | InterruptedException e) {
