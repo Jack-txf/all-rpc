@@ -71,6 +71,16 @@ public class TrpcBootstrap {
     }
 
     /**
+     * 设置netty绑定的端口号
+     * @param port netty绑定的端口号
+     * @return TrpcBootstrap
+     */
+    public TrpcBootstrap nettyPort(int port) {
+        configuration.setPort(port);
+        return this;
+    }
+
+    /**
      *  2. 设置注册中心是哪个
      */
     public TrpcBootstrap registry( RegistryConfig registryConfig ) {
@@ -248,6 +258,7 @@ public class TrpcBootstrap {
                         }
                     });
             // 4.绑定端口
+            System.out.println("【服务端启动】 port: " + configuration.getPort());
             ChannelFuture channelFuture = bootstrap.bind(configuration.getPort()).sync();
             // 5.关闭
             channelFuture.channel().closeFuture().sync();
@@ -271,7 +282,4 @@ public class TrpcBootstrap {
     public RpcConfiguration getConfiguration() {
         return configuration;
     }
-
-
-
 }

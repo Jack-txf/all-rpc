@@ -8,6 +8,7 @@ public class ProviderApplication {
     public static void main(String[] args) {
         TrpcBootstrap.getInstance()
                 .appName("user-provider")
+                .nettyPort(8091) // 配置服务端口
                 // 配置注册中心
                 .registry(new RegistryConfig("zookeeper://127.0.0.1:2181"))
                 .serializeType("jdk")
