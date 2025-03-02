@@ -7,6 +7,7 @@ import com.feng.rpc.core.channelhandler.TrpcResponseEncoder;
 import com.feng.rpc.core.config.RpcConfiguration;
 import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
+import com.feng.rpc.core.other.HeartbeatDetector;
 import com.feng.rpc.core.protocol.TrpcRequest;
 import com.feng.rpc.core.service.ReferenceConfig;
 import com.feng.rpc.core.service.ServiceConfig;
@@ -41,7 +42,7 @@ public class TrpcBootstrap {
     public static final ThreadLocal<TrpcRequest> REQUEST_THREAD_LOCAL = new ThreadLocal<>();
     // 连接的缓存,如果使用InetSocketAddress这样的类做key，一定要看他有没有重写equals方法和toString方法
     public final static Map<InetSocketAddress, Channel> CHANNEL_CACHE = new ConcurrentHashMap<>(16);
-    // 缓存请求的响应时间，用于排序
+    // 缓存请求的响应时间，用于排序(最短响应时间)
     public final static TreeMap<Long, Channel> ANSWER_TIME_CHANNEL_CACHE = new TreeMap<>();
     // 定义全局的对外挂起的 completableFuture
     public final static Map<Long, CompletableFuture<Object>> PENDING_REQUEST = new ConcurrentHashMap<>(128);
@@ -271,6 +272,8 @@ public class TrpcBootstrap {
     }
     /// ======================================================================================================  消费方
     public TrpcBootstrap reference(ReferenceConfig<?> reference) {
+        // 开启对这个服务的心跳检测
+        HeartbeatDetector.detectHeartbeat(reference.getInterface().getName());
         // 在这个方法里我们是否可以拿到相关的配置项-注册中心
         // reference传进来把我们的一些信息设置进去----------
         // 1、reference需要一个注册中心, 分组信息
