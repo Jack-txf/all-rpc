@@ -48,7 +48,6 @@ public class DynamicUpAndDown implements Watcher {
                     TrpcBootstrap.CHANNEL_CACHE.put(address,channel);
                 }
             }
-
             // 处理下线的节点 可能会在CHANNEL_CACHE 不在address
             for (Map.Entry<InetSocketAddress,Channel> entry: TrpcBootstrap.CHANNEL_CACHE.entrySet()){
                 if(!addresses.contains(entry.getKey())){
@@ -59,7 +58,6 @@ public class DynamicUpAndDown implements Watcher {
             // 获得负载均衡器，进行重新的loadBalance
             LoadBalancer loadBalancer = TrpcBootstrap.getInstance().getConfiguration().getLoadBalancer();
             loadBalancer.reLoadBalance(serviceName,addresses);
-
         }
     }
 

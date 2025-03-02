@@ -6,6 +6,7 @@ import com.feng.rpc.common.utils.NetUtils;
 import com.feng.rpc.common.utils.zookeeper.ZookeeperNode;
 import com.feng.rpc.common.utils.zookeeper.ZookeeperUtil;
 import com.feng.rpc.core.TrpcBootstrap;
+import com.feng.rpc.core.awareness.DynamicUpAndDown;
 import com.feng.rpc.core.discovery.AbstractRegistry;
 import com.feng.rpc.core.service.ServiceConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -65,9 +66,10 @@ public class ZookeeperRegistry extends AbstractRegistry {
     public List<InetSocketAddress> lookup(String serviceName,String group) {
         // 1、找到服务对应的节点
         String serviceNode = Constant.BASE_PROVIDERS_PATH + "/" + serviceName + "/" +group;
+        // List<String> children = ZookeeperUtil.getChildren(zooKeeper, serviceNode, null);
 
-        // TODO 2、从zk中获取他的子节点, 192.168.12.123:2151 ----------- 动态感知上下线
-        List<String> children = ZookeeperUtil.getChildren(zooKeeper, serviceNode, null);
+        // 2、从zk中获取他的子节点, 192.168.12.123:2151 ----------- 动态感知上下线
+        List<String> children = ZookeeperUtil.getChildren(zooKeeper, serviceNode, new DynamicUpAndDown());
         // 获取了所有的可用的服务列表
         List<InetSocketAddress> inetSocketAddresses = children.stream().map(ipString -> {
            String[] ipAndPort = ipString.split(":");
