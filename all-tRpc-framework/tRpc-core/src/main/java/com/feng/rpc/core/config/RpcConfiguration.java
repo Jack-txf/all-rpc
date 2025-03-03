@@ -48,17 +48,13 @@ public class RpcConfiguration {
 
     // 读xml，dom4j
     public RpcConfiguration() {
-        // 1、成员变量的默认配置项
-
+        // 1、成员变量的默认配置项 ( 还可以点点点配置,参见demo里面的，由TrpcBootstrap提供了)
         // 2、spi机制发现相关配置项 -- 只发现负载均衡，压缩，序列化这三个！！！
         SpiResolver spiResolver = new SpiResolver();
         spiResolver.loadFromSpi(this);
-
-        //// 3、读取xml获得上边的信息
+        // 3、读取xml获得上边的信息
         //XmlResolver xmlResolver = new XmlResolver();
         //xmlResolver.loadFromXml(this);
-
-        // 4、编程配置项
     }
 
 }
