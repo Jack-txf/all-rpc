@@ -51,6 +51,13 @@ public class CompressFactory {
      * @param compressorObjectWrapper 压缩类型的包装
      */
     public static void addCompressor(ObjectWrapper<Compressor> compressorObjectWrapper){
+        // 先判断是否已经存在
+        if (COMPRESSOR_CACHE.containsKey(compressorObjectWrapper.getName())
+                || COMPRESSOR_CACHE_CODE.containsKey(compressorObjectWrapper.getCode())){
+            log.warn("您配置的压缩方式【{}】已经存在，请勿重复配置。",compressorObjectWrapper.getName());
+            return;
+        }
+
         COMPRESSOR_CACHE.put(compressorObjectWrapper.getName(),compressorObjectWrapper);
         COMPRESSOR_CACHE_CODE.put(compressorObjectWrapper.getCode(),compressorObjectWrapper);
     }

@@ -149,7 +149,9 @@ public class XmlResolver {
     private RegistryConfig resolveRegistryConfig(Document doc, XPath xpath) {
         String expression = "/configuration/registry";
         String url = parseString(doc, xpath, expression, "url");
-        return new RegistryConfig(url);
+        RegistryConfig config = new RegistryConfig(url);
+        config.createRegistryConnection();
+        return config;
     }
 
 

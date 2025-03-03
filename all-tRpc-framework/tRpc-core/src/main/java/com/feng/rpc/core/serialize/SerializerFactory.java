@@ -61,6 +61,13 @@ public class SerializerFactory {
      * @param serializerObjectWrapper 序列化器的包装
      */
     public static void addSerializer(ObjectWrapper<Serializer> serializerObjectWrapper){
+        // 先判断是否已经存在
+        if(SERIALIZER_CACHE.containsKey(serializerObjectWrapper.getName())
+                || SERIALIZER_CACHE_CODE.containsKey(serializerObjectWrapper.getCode())){
+            log.error("您配置的【{}】序列化工具已经存在，请勿重复配置。",serializerObjectWrapper.getName());
+            return;
+        }
+
         SERIALIZER_CACHE.put(serializerObjectWrapper.getName(),serializerObjectWrapper);
         SERIALIZER_CACHE_CODE.put(serializerObjectWrapper.getCode(),serializerObjectWrapper);
     }

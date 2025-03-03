@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+        <!ELEMENT configuration ANY>
+
+        <!ELEMENT port (#PCDATA)>
+
+        <!ELEMENT appName (#PCDATA)>
+
+        <!ELEMENT group (#PCDATA)>
+
+        <!ELEMENT registry (protocol, hostPort)>
+        <!ELEMENT protocol (#PCDATA)>
+        <!ELEMENT hostPort (#PCDATA)>
+        <!-- <!ATTLIST registry -->
+        <!--         url CDATA #REQUIRED> -->
+
+        <!-- 序列化类型 -->
+        <!ELEMENT serializer EMPTY>
+        <!ATTLIST serializer
+                code CDATA #REQUIRED
+                name CDATA #REQUIRED
+                class CDATA #REQUIRED>
+
+        <!-- 压缩类型 -->
+        <!ELEMENT compressor EMPTY>
+        <!ATTLIST compressor
+                code CDATA #REQUIRED
+                name CDATA #REQUIRED
+                class CDATA #REQUIRED>
+
+        <!-- 负载均衡策略 -->
+        <!ELEMENT loadBalance EMPTY>
+        <!ATTLIST loadBalance
+                class CDATA #REQUIRED>
