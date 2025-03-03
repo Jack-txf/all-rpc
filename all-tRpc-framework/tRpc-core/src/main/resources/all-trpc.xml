@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration SYSTEM "http://ydlclass.com/yrpc-config.dtd">
+<!DOCTYPE configuration SYSTEM "http://dtd.core.rpc.feng.com/trpc-xml.dtd">
 <configuration>
 
     <port>8089</port>
     <appName>hello-trpc</appName>
     <registry url="zookeeper://127.0.0.1:2181"/>
+
+    <!--序列化类型-->
+
+    <!--压缩类型-->
+
+    <!--负载均衡策略-->
 
     <!-- 二选一 -->
     <serializeType type="hessian"/>
@@ -13,11 +19,5 @@
     <!-- 二选一 -->
     <compressType type="gzip"/>
     <compressor code="1" name="gzip"  class="com.feng.rpc.core.compress.impl.GzipCompressor"/>
-
-    <!-- 二选一 -->
-    <loadBalancerType type="minimumResponseTime"/>
-    <loadBalancer class="com.ydlclass.loadbalancer.impl.MinimumResponseTimeLoadBalancer"/>
-
-    <idGenerator class="com.ydlclass.IdGenerator" dataCenterId="2" MachineId="4"/>
 
 </configuration>
