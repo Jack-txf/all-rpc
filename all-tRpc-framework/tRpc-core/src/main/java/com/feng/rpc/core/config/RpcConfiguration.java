@@ -5,6 +5,7 @@ import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.enumeration.RequestType;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
 import com.feng.rpc.core.loadbalancer.impl.RoundRobinLoadBalancer;
+import com.feng.rpc.core.spi.SpiResolver;
 import lombok.Data;
 import lombok.Getter;
 
@@ -49,15 +50,15 @@ public class RpcConfiguration {
     public RpcConfiguration() {
         // 1、成员变量的默认配置项
 
-        // 2、spi机制发现相关配置项
-        //SpiResolver spiResolver = new SpiResolver();
-        //spiResolver.loadFromSpi(this);
-        //
+        // 2、spi机制发现相关配置项 -- 只发现负载均衡，压缩，序列化这三个！！！
+        SpiResolver spiResolver = new SpiResolver();
+        spiResolver.loadFromSpi(this);
+
         //// 3、读取xml获得上边的信息
         //XmlResolver xmlResolver = new XmlResolver();
         //xmlResolver.loadFromXml(this);
 
-        // 4、编程配置项，yrpcBootstrap提供
+        // 4、编程配置项
     }
 
 }
