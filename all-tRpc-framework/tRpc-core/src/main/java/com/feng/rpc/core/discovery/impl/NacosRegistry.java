@@ -58,4 +58,9 @@ public class NacosRegistry extends AbstractRegistry {
     public List<InetSocketAddress> lookup(String name,String group) {
         return null;
     }
+
+    @Override
+    public void close() {
+
+    }
 }

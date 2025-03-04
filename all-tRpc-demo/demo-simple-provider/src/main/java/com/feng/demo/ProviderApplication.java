@@ -19,6 +19,7 @@ public class ProviderApplication {
         //        .start();
 
         TrpcBootstrap.getInstance()
+                .scan("com.feng.demo")
                 .start();
     }
 }

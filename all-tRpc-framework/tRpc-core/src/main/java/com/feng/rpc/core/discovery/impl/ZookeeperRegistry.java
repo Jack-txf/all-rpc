@@ -20,7 +20,7 @@ import java.util.List;
 @Slf4j
 public class ZookeeperRegistry extends AbstractRegistry {
     // 维护一个zk实例
-    private ZooKeeper zooKeeper;
+    private final ZooKeeper zooKeeper;
     
     public ZookeeperRegistry() {
         this.zooKeeper = ZookeeperUtil.createZookeeper();
@@ -82,5 +82,14 @@ public class ZookeeperRegistry extends AbstractRegistry {
            throw new DiscoveryException("未发现任何可用的服务主机.");
         }
         return inetSocketAddresses;
+    }
+
+    @Override
+    public void close() {
+        try {
+            this.zooKeeper.close();
+        } catch (InterruptedException e) {
+            log.error("关闭zookeeper时发生问题：",e);
+        }
     }
 }

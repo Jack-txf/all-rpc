@@ -64,7 +64,7 @@ public class SerializerFactory {
         // 先判断是否已经存在
         if(SERIALIZER_CACHE.containsKey(serializerObjectWrapper.getName())
                 || SERIALIZER_CACHE_CODE.containsKey(serializerObjectWrapper.getCode())){
-            log.error("您配置的【{}】序列化工具已经存在，请勿重复配置。",serializerObjectWrapper.getName());
+            log.warn("您配置的【{}】序列化工具已经存在，请勿重复配置。",serializerObjectWrapper.getName());
             return;
         }
 

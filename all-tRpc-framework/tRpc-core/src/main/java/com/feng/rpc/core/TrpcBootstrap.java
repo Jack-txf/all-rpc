@@ -5,6 +5,7 @@ import com.feng.rpc.core.channelhandler.MethodCallHandler;
 import com.feng.rpc.core.channelhandler.TrpcRequestDecoder;
 import com.feng.rpc.core.channelhandler.TrpcResponseEncoder;
 import com.feng.rpc.core.config.RpcConfiguration;
+import com.feng.rpc.core.discovery.Registry;
 import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
 import com.feng.rpc.core.other.HeartbeatDetector;
@@ -20,6 +21,7 @@ import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import io.netty.handler.logging.LoggingHandler;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.io.IOException;
@@ -48,7 +50,10 @@ public class TrpcBootstrap {
     public final static Map<Long, CompletableFuture<Object>> PENDING_REQUEST = new ConcurrentHashMap<>(128);
     /// ======================================================
     // 配置
+    @Getter
     private final RpcConfiguration configuration;
+    // 是否配置过扫描包
+    private boolean isScan = false;
     // 构造器私有化
     private TrpcBootstrap() {
         this.configuration = new RpcConfiguration();
@@ -102,7 +107,7 @@ public class TrpcBootstrap {
     /**
      * 4. 设置序列化方式
      * @param serializeType 序列化方式
-     * @return
+     * @return TrpcBootstrap
      */
     public TrpcBootstrap serializeType(String serializeType) {
         configuration.setSerializeType(serializeType);
@@ -115,7 +120,7 @@ public class TrpcBootstrap {
     /**
      * 5. 设置压缩方式
      * @param compressType 压缩方式
-     * @return
+     * @return TrpcBootstrap
      */
     public TrpcBootstrap compress(String compressType) {
         configuration.setCompressType(compressType);
@@ -131,6 +136,7 @@ public class TrpcBootstrap {
      * @param packageName 包名
      */
     public TrpcBootstrap scan(String packageName) {
+        isScan = true;
         // 1. 获取指定包 path 下的所有类的全限定名
         List<String> classNames = getAllClassName(packageName);
         // 2.1 拿到所有标注了TrpcApi注解的类
@@ -238,6 +244,15 @@ public class TrpcBootstrap {
      * end. 服务启动, 启动netty服务
      */
     public void start() {
+        if (!isScan) { // 如果没有扫描过
+            // TODO 默认扫描启动类所在的包 看有没有@EnableTrpc注解标识的主启动类
+            // scan("com.feng.demo");
+            log.error("请配置需要扫描的包！===> TrpcBootstrap.getInstance().scan(\"xxxx\").start()");
+            // 关闭与注册中心的连接
+            configuration.getRegistryConfig().getRegistry().close();
+            return ;
+        }
+
         // 1、创建eventLoop，老板只负责处理请求，之后会将请求分发至worker
         EventLoopGroup boss = new NioEventLoopGroup(2);
         EventLoopGroup worker = new NioEventLoopGroup(10);
@@ -259,7 +274,7 @@ public class TrpcBootstrap {
                         }
                     });
             // 4.绑定端口
-            System.out.println("【服务端启动】 port: " + configuration.getPort());
+            log.info("【服务端启动】 port: {}", configuration.getPort());
             ChannelFuture channelFuture = bootstrap.bind(configuration.getPort()).sync();
             // 5.关闭
             channelFuture.channel().closeFuture().sync();
@@ -282,7 +297,4 @@ public class TrpcBootstrap {
         return this;
     }
 
-    public RpcConfiguration getConfiguration() {
-        return configuration;
-    }
 }
