@@ -5,6 +5,7 @@ import com.feng.rpc.core.compress.Compressor;
 import com.feng.rpc.core.config.ObjectWrapper;
 import com.feng.rpc.core.config.RpcConfiguration;
 import com.feng.rpc.core.discovery.RegistryConfig;
+import com.feng.rpc.core.loadbalancer.LoadBalancer;
 import com.feng.rpc.core.serialize.Serializer;
 import com.feng.rpc.core.serialize.SerializerFactory;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +25,7 @@ import java.lang.reflect.InvocationTargetException;
 @Slf4j
 public class Dom4jXmlResolver {
     // resources目录下面的config目录下面的xml文件
-    private static final String CONFIG_XML_PATH = "/config/all-trpc.xml";
+    private static final String CONFIG_XML_PATH = "/trpc-config/trpc.xml";
 
     public static void loadFromXml(RpcConfiguration configuration) {
         ClassLoader loader = Thread.currentThread().getContextClassLoader();
@@ -59,6 +60,15 @@ public class Dom4jXmlResolver {
         Element loadBalanceElement = root.element("loadBalance");
         if (loadBalanceElement != null) {
             String classStr = loadBalanceElement.attributeValue("class");
+            try {
+                Class<?> balanceClass = Class.forName(classStr);
+                Constructor<?> constructor = balanceClass.getConstructor();
+                LoadBalancer balance = (LoadBalancer) constructor.newInstance();
+                configuration.setLoadBalancer(balance);
+            } catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException |
+                     InstantiationException | IllegalAccessException e) {
+                log.error("负载均衡 classStr【{}】找不到对应的类.", classStr);
+            }
         }
     }
 
@@ -81,7 +91,7 @@ public class Dom4jXmlResolver {
                 CompressFactory.addCompressor(serializerObjectWrapper);
             } catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException |
                      InstantiationException | IllegalAccessException e) {
-                log.error("classStr【{}】找不到对应的类.", classStr);
+                log.error("压缩器 classStr【{}】找不到对应的类.", classStr);
             }
         }
     }
@@ -105,7 +115,7 @@ public class Dom4jXmlResolver {
                 SerializerFactory.addSerializer(serializerObjectWrapper);
             } catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException |
                      InstantiationException | IllegalAccessException e) {
-                log.error("classStr【{}】找不到对应的类.", classStr);
+                log.error("序列化器 classStr【{}】找不到对应的类.", classStr);
             }
         }
     }

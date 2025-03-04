@@ -10,8 +10,6 @@
         <!ELEMENT registry (protocol, hostPort)>
         <!ELEMENT protocol (#PCDATA)>
         <!ELEMENT hostPort (#PCDATA)>
-        <!-- <!ATTLIST registry -->
-        <!--         url CDATA #REQUIRED> -->
 
         <!-- 序列化类型 -->
         <!ELEMENT serializer EMPTY>

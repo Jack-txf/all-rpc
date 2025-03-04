@@ -6,6 +6,7 @@ import com.feng.rpc.core.enumeration.RequestType;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
 import com.feng.rpc.core.loadbalancer.impl.RoundRobinLoadBalancer;
 import com.feng.rpc.core.spi.SpiResolver;
+import com.feng.rpc.core.xml.Dom4jXmlResolver;
 import lombok.Data;
 import lombok.Getter;
 
@@ -50,12 +51,14 @@ public class RpcConfiguration {
     public RpcConfiguration() {
         // 1、成员变量的默认配置项 ( 还可以点点点配置,参见demo里面的，由TrpcBootstrap提供了)
         // 2、spi机制发现相关配置项 -- 只发现负载均衡，压缩，序列化这三个！！！
-        SpiResolver spiResolver = new SpiResolver();
-        spiResolver.loadFromSpi(this);
-
+        //SpiResolver spiResolver = new SpiResolver();
+        //spiResolver.loadFromSpi(this);
         // 3、读取xml获得上边的信息
         //XmlResolver xmlResolver = new XmlResolver();
         //xmlResolver.loadFromXml(this);
+
+        // dom4j解析xml
+        Dom4jXmlResolver.loadFromXml(this);
     }
 
 }
