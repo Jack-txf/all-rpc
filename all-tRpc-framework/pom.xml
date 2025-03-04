@@ -11,6 +11,7 @@
     <modules>
         <module>tRpc-core</module>
         <module>tRpc-common</module>
+        <module>tRpc-spring-boot-starter</module>
     </modules>
 
     <properties>
