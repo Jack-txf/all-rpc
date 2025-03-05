@@ -3,6 +3,7 @@ package com.feng.boot.demo;
 import com.feng.rpc.boot.annotation.EnableTrpc;
 import com.feng.rpc.boot.autoconfig.EnableTrpcAutoConfiguration;
 import com.feng.rpc.boot.config.TrpcConfigProperties;
+import com.feng.rpc.core.TrpcBootstrap;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -19,10 +20,8 @@ public class BootApplication {
     public static void main(String[] args) {
         try {
             ConfigurableApplicationContext context = SpringApplication.run(BootApplication.class, args);
-            EnableTrpcAutoConfiguration enableTrpcAutoConfiguration = context.getBean(EnableTrpcAutoConfiguration.class);
-            TrpcConfigProperties trpcConfigProperties = enableTrpcAutoConfiguration.getTrpcConfigProperties();
-            System.out.println("服务提供者配置信息: " + trpcConfigProperties);
-            System.out.println("服务提供者启动 ---- 完了");
+            TrpcBootstrap bean = context.getBean(TrpcBootstrap.class);
+            System.out.println("获取 Bean 成功 " + bean);
         } catch (Exception e) {
             System.out.println("获取 Bean 时出现异常: " + e.getMessage());
             e.printStackTrace();

@@ -58,7 +58,7 @@ public class RpcConfiguration {
         //xmlResolver.loadFromXml(this);
 
         // dom4j解析xml
-        Dom4jXmlResolver.loadFromXml(this);
+        // Dom4jXmlResolver.loadFromXml(this);
     }
 
 }
