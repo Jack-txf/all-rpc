@@ -1,6 +1,6 @@
 package com.feng.rpc.boot.autoconfig;
 
-import com.feng.rpc.boot.TrpcConfigProperties;
+import com.feng.rpc.boot.config.TrpcConfigProperties;
 import jakarta.annotation.Resource;
 import lombok.Data;
 import org.springframework.boot.autoconfigure.AutoConfiguration;

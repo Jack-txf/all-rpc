@@ -14,5 +14,5 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Import(EnableTrpcAutoConfiguration.class)
 public @interface EnableTrpc {
-    String basePackage();
+    String basePackage() default "";
 }

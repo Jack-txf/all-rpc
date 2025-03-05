@@ -1,8 +1,5 @@
-package com.feng.rpc.boot;
+package com.feng.rpc.boot.config;
 
-import com.feng.rpc.boot.config.Compressor;
-import com.feng.rpc.boot.config.Registry;
-import com.feng.rpc.boot.config.Serializer;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
