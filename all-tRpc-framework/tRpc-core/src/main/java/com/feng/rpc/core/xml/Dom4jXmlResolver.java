@@ -56,7 +56,7 @@ public class Dom4jXmlResolver {
 
             System.out.println(configuration);
         } catch (Exception e) {
-            log.error("loadFromXml error", e);
+            log.warn("类路径下找不到该文件：【trpc-config/trpc.xml】, {}", e.getMessage());
         }
     }
 

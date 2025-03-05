@@ -1,6 +1,6 @@
-package com.feng.rpc.annotation;
+package com.feng.rpc.boot.annotation;
 
-import com.feng.rpc.autoconfig.EnableTrpcSelector;
+import com.feng.rpc.boot.autoconfig.EnableTrpcAutoConfiguration;
 import org.springframework.context.annotation.Import;
 import java.lang.annotation.*;
 
@@ -12,6 +12,7 @@ import java.lang.annotation.*;
 @Documented
 @Target(value = ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@Import(EnableTrpcSelector.class)
+@Import(EnableTrpcAutoConfiguration.class)
 public @interface EnableTrpc {
+    String basePackage();
 }

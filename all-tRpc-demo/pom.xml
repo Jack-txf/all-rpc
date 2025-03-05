@@ -12,6 +12,7 @@
         <module>demo-simple-provider</module>
         <module>demo-simple-consumer</module>
         <module>demo-api</module>
+        <module>demo-springboot-provider</module>
     </modules>
 
     <properties>
