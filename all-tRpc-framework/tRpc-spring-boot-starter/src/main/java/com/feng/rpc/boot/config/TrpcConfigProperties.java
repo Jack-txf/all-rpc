@@ -1,12 +1,20 @@
 package com.feng.rpc.boot.config;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
 /**
  * @Description: rpc集成springboot的配置文件
  * @Author: txf
  * @Date: 2025/3/4
  */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Component
 @ConfigurationProperties(prefix = "trpc")
 public class TrpcConfigProperties {
     private String appName = "default";
