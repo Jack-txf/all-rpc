@@ -22,6 +22,7 @@ import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import io.netty.handler.logging.LoggingHandler;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.io.IOException;
@@ -37,7 +38,7 @@ import java.util.stream.Collectors;
 @Slf4j
 public class TrpcBootstrap {
     // 单例，每个应用程序只有一个
-    private static final TrpcBootstrap trpcBootstrap = new TrpcBootstrap();
+    private static TrpcBootstrap trpcBootstrap;
     /// ======================================================
     // 维护已经发布且暴露的服务列表 key-> interface的全限定名  value -> ServiceConfig
     public static final Map<String, ServiceConfig<?>> SERVERS_LIST = new ConcurrentHashMap<>(16);
@@ -48,10 +49,11 @@ public class TrpcBootstrap {
     public final static TreeMap<Long, Channel> ANSWER_TIME_CHANNEL_CACHE = new TreeMap<>();
     // 定义全局的对外挂起的 completableFuture
     public final static Map<Long, CompletableFuture<Object>> PENDING_REQUEST = new ConcurrentHashMap<>(128);
-    /// ======================================================
+    ///======================================================
     // 配置
+    @Setter
     @Getter
-    private final RpcConfiguration configuration;
+    private RpcConfiguration configuration;
     // 是否配置过扫描包
     private boolean isScan = false;
     // 构造器私有化
@@ -60,6 +62,13 @@ public class TrpcBootstrap {
     }
     // 获取实例
     public static TrpcBootstrap getInstance() {
+        if (trpcBootstrap == null) {
+            synchronized (TrpcBootstrap.class) {
+                if (trpcBootstrap == null) {
+                    trpcBootstrap = new TrpcBootstrap();
+                }
+            }
+        }
         return trpcBootstrap;
     }
 
@@ -91,7 +100,7 @@ public class TrpcBootstrap {
      */
     public TrpcBootstrap registry( RegistryConfig registryConfig ) {
         // 传递过来的参数registryConfig，还没有创建连接，在这里创建与注册中心的连接
-        registryConfig.createRegistryConnection(); // 创建注册中心的连接
+        // registryConfig.createRegistryConnection(); // 创建注册中心的连接
         configuration.setRegistryConfig(registryConfig); // 设置服务注册中心
         return this;
     }
@@ -137,6 +146,8 @@ public class TrpcBootstrap {
      */
     public TrpcBootstrap scan(String packageName) {
         isScan = true;
+        // 0.获得与注册中心的连接
+        configuration.getRegistryConfig().createRegistryConnection();
         // 1. 获取指定包 path 下的所有类的全限定名
         List<String> classNames = getAllClassName(packageName);
         // 2.1 拿到所有标注了TrpcApi注解的类

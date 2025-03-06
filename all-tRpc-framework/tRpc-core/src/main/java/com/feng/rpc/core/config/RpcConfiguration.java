@@ -7,15 +7,17 @@ import com.feng.rpc.core.loadbalancer.LoadBalancer;
 import com.feng.rpc.core.loadbalancer.impl.RoundRobinLoadBalancer;
 import com.feng.rpc.core.spi.SpiResolver;
 import com.feng.rpc.core.xml.Dom4jXmlResolver;
-import lombok.Data;
-import lombok.Getter;
+import lombok.*;
 
 import java.net.SocketAddress;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 // 全局的配置类，代码配置 --> xml配置 --> 默认项
+
 @Data
+@Builder
+@AllArgsConstructor
 public class RpcConfiguration {
     // 配置信息-->端口号
     private int port = 8094;
@@ -50,6 +52,7 @@ public class RpcConfiguration {
     // 读xml，dom4j
     public RpcConfiguration() {
         // 1、成员变量的默认配置项 ( 还可以点点点配置,参见demo里面的，由TrpcBootstrap提供了)
+
         // 2、spi机制发现相关配置项 -- 只发现负载均衡，压缩，序列化这三个！！！
         //SpiResolver spiResolver = new SpiResolver();
         //spiResolver.loadFromSpi(this);
@@ -58,7 +61,7 @@ public class RpcConfiguration {
         //xmlResolver.loadFromXml(this);
 
         // dom4j解析xml
-        // Dom4jXmlResolver.loadFromXml(this);
+        Dom4jXmlResolver.loadFromXml(this);
     }
 
 }

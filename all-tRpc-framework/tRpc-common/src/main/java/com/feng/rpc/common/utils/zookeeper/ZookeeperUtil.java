@@ -35,7 +35,7 @@ public class ZookeeperUtil {
             // 连接成功就创建根节点，检查是否存在rpc根节点  /trpc-metadata/providers  &&  /trpc-metadata/consumers
             createRoot(zooKeeper);
             return zooKeeper;
-        } catch (IOException | InterruptedException e) {
+        } catch (Exception e) {
             log.info("创建zookeeper实例时发生异常：",e);
             throw new ZookeeperException("创建zookeeper实例时发生异常");
         }

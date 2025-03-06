@@ -24,47 +24,40 @@ public class TrpcConfigProperties {
     private Registry registry = new Registry("zookeeper", "127.0.0.1:2181");
 
     // 配置信息-->序列化协议 默认支持 [ jdk, json, hessian ]
-    private Serializer serializer;
+    private Serializer serializer = new Serializer((byte) 1, "jdk", "com.feng.rpc.core.serializer.JdkSerializer");
     // 配置信息-->压缩使用的协议
-    private Compressor compressor;
+    private Compressor compressor = new Compressor((byte) 1, "gzip", "com.feng.rpc.core.compress.GzipCompressor");
 
-    private String loadBalance;
+    private String loadBalance = "com.feng.rpc.core.loadbalancer.impl.RoundRobinLoadBalancer";
 
     // 注册中心的配置信息【静态内部类】
+    @Data
+    @AllArgsConstructor
+    @NoArgsConstructor
     public static class Registry {
         private String protocol;
         private String host;
-
-        public Registry() {
-        }
-
-        public Registry(String protocol, String host) {
-            this.protocol = protocol;
-            this.host = host;
-        }
-
-        public String getProtocol() {
-            return protocol;
-        }
-
-        public void setProtocol(String protocol) {
-            this.protocol = protocol;
-        }
-
-        public String getHost() {
-            return host;
-        }
-
-        public void setHost(String host) {
-            this.host = host;
-        }
-
-        @Override
-        public String toString() {
-            return "Registry{" +
-                    "protocol='" + protocol + '\'' +
-                    ", host='" + host + '\'' +
-                    '}';
-        }
     }
+
+    // 序列化器的配置信息【静态内部类】
+    @Data
+    @AllArgsConstructor
+    @NoArgsConstructor
+    public static class Serializer {
+        private byte code;
+        private String name;
+        private String className;
+    }
+
+    // 序列化器的配置信息【静态内部类】
+    @Data
+    @AllArgsConstructor
+    @NoArgsConstructor
+    public static class Compressor {
+        private byte code;
+        private String name;
+        private String className;
+    }
+
+
 }
