@@ -53,8 +53,6 @@ public class Dom4jXmlResolver {
 
             // 五、解析负载均衡策略信息
             parseLoadBalanceInfo(configuration, root);
-
-            System.out.println(configuration);
         } catch (Exception e) {
             log.info("类路径下找不到该文件：【trpc-config/trpc.xml】, 故不采用配置文件! {}", e.getMessage());
         }
