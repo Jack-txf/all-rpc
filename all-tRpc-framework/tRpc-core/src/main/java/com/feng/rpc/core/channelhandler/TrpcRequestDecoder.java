@@ -41,7 +41,6 @@ public class TrpcRequestDecoder extends LengthFieldBasedFrameDecoder {
 
     @Override
     protected Object decode(ChannelHandlerContext ctx, ByteBuf in) throws Exception {
-        log.info("【服务端请求解码ing】");
         Thread.sleep(new Random().nextInt(50));
         Object decode = super.decode(ctx, in);
         if(decode instanceof ByteBuf byteBuf){
@@ -112,9 +111,9 @@ public class TrpcRequestDecoder extends LengthFieldBasedFrameDecoder {
             RequestPayload requestPayload = serializer.deserialize(payload, RequestPayload.class);
             trpcRequest.setRequestPayload(requestPayload);
         }
-        if(log.isInfoEnabled()){
-            log.info("请求【{}】已经在服务端完成解码工作。",trpcRequest.getRequestId());
-        }
+        //if(log.isInfoEnabled()){
+        //    log.info("请求【{}】已经在服务端完成解码工作。",trpcRequest.getRequestId());
+        //}
         return trpcRequest;
     }
 }

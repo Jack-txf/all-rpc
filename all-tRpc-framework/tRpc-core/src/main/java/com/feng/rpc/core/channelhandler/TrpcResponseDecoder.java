@@ -97,9 +97,9 @@ public class TrpcResponseDecoder extends LengthFieldBasedFrameDecoder {
             Object body = serializer.deserialize(payload, Object.class);
             trpcRequest.setBody(body);
         }
-        if(log.isInfoEnabled()){
-            log.info("响应【{}】已经在调用端完成解码工作。",trpcRequest.getRequestId());
-        }
+        //if(log.isInfoEnabled()){
+        //    log.info("响应【{}】已经在调用端完成解码工作。",trpcRequest.getRequestId());
+        //}
         return trpcRequest;
     }
 }

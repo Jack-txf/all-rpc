@@ -206,7 +206,7 @@ public class TrpcBootstrap {
         String basePath = packageName.replaceAll("\\.","/");
         URL url = Thread.currentThread().getContextClassLoader().getResource(basePath);
         if(url == null)  throw new RuntimeException("包扫描时，发现路径不存在. 或者是一个空目录"); // 如果是一个空目录，或者没有这个目录,抛一个异常
-        log.info("【协议：绝对路径】: {}", url);
+        //log.info("【协议：绝对路径】: {}", url);
         // 2.判断处理
         List<String> classNames = new ArrayList<>();
         String protocol = url.getProtocol();
@@ -299,7 +299,7 @@ public class TrpcBootstrap {
     /// ======================================================================================================  消费方
     public TrpcBootstrap reference(ReferenceConfig<?> reference) {
         // 开启对这个服务的心跳检测
-        HeartbeatDetector.detectHeartbeat(reference.getInterface().getName());
+        //HeartbeatDetector.detectHeartbeat(reference.getInterface().getName());
         // 在这个方法里我们是否可以拿到相关的配置项-注册中心
         // reference传进来把我们的一些信息设置进去----------
         // 1、reference需要一个注册中心, 分组信息

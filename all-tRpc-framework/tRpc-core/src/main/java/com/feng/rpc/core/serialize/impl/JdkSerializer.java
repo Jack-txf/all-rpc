@@ -30,9 +30,9 @@ public class JdkSerializer implements Serializer {
         ) {
             outputStream.writeObject(object);
             byte[] result = baos.toByteArray();
-            if(log.isInfoEnabled()){
-                log.info("对象【{}】已经完成了序列化操作，序列化后的字节数为【{}】",object,result.length);
-            }
+            //if(log.isInfoEnabled()){
+            //    log.info("对象【{}】已经完成了序列化操作，序列化后的字节数为【{}】",object,result.length);
+            //}
             return result;
         } catch (IOException e) {
             log.error("序列化对象【{}】时放生异常.",object);
@@ -51,9 +51,9 @@ public class JdkSerializer implements Serializer {
             ObjectInputStream objectInputStream = new ObjectInputStream(bais);
         ) {
             Object object = objectInputStream.readObject();
-            if(log.isInfoEnabled()){
-                log.info("类【{}】已经完成了反序列化操作.",clazz);
-            }
+            //if(log.isInfoEnabled()){
+            //    log.info("类【{}】已经完成了反序列化操作.",clazz);
+            //}
             return (T)object;
         } catch (IOException | ClassNotFoundException e) {
             log.error("反序列化对象【{}】时放生异常.",clazz);

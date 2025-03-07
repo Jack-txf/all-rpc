@@ -74,9 +74,9 @@ public class TrpcRequestEncoder extends MessageToByteEncoder<TrpcRequest> {
         byteBuf.writeInt(MessageFormatConstant.HEADER_LENGTH + bodyLength);
         // 将写指针归位
         byteBuf.writerIndex(writerIndex);
-        if (log.isInfoEnabled()) {
-            log.info("请求【{}】已经完成报文的编码。", trpcRequest.getRequestId());
-        }
+        //if (log.isInfoEnabled()) {
+        //    log.info("请求【{}】已经完成报文的编码。", trpcRequest.getRequestId());
+        //}
     }
     
 }

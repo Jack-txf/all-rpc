@@ -116,12 +116,12 @@ public class HeartbeatDetector {
                     break;
                 }
             }
-            log.info("-----------------------响应时间的treemap----------------------");
-            for (Map.Entry<Long, Channel> entry : TrpcBootstrap.ANSWER_TIME_CHANNEL_CACHE.entrySet()) {
-                if (log.isInfoEnabled()) {
-                    log.info("[{}]--->channelId:[{}]", entry.getKey(), entry.getValue().id());
-                }
-            }
+            //log.info("-----------------------响应时间的treemap----------------------");
+            //for (Map.Entry<Long, Channel> entry : TrpcBootstrap.ANSWER_TIME_CHANNEL_CACHE.entrySet()) {
+            //    if (log.isInfoEnabled()) {
+            //        log.info("[{}]--->channelId:[{}]", entry.getKey(), entry.getValue().id());
+            //    }
+            //}
         }
     }
 

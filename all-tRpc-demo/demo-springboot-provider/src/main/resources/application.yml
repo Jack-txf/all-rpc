@@ -3,3 +3,4 @@ spring:
     name: test-trpc-spring-boot-starter
 trpc:
   app-name: txftxftxftxf
+  port: 9000

@@ -44,9 +44,9 @@ public class MethodCallHandler extends SimpleChannelInboundHandler<TrpcRequest> 
             // (2)根据负载的内容进行方法调用
             try {
                 Object result = callTargetMethod(requestPayload);
-                if (log.isInfoEnabled()) {
-                    log.info("请求【{}】已经在服务端完成方法调用。 {}", trpcRequest.getRequestId(), result);
-                }
+                //if (log.isInfoEnabled()) {
+                //    log.info("请求【{}】已经在服务端完成方法调用。 {}", trpcRequest.getRequestId(), result);
+                //}
                 // （3）封装响应   我们是否需要考虑另外一个问题，响应码，响应类型
                 trpcResponse.setCode(RespCode.SUCCESS.getCode());
                 trpcResponse.setBody(result);

@@ -55,9 +55,9 @@ public class ClientReceiveResultHandler extends SimpleChannelInboundHandler<Trpc
             // 服务提供方，给予的结果
             Object returnValue = trpcResponse.getBody();
             completableFuture.complete(returnValue);
-            if (log.isInfoEnabled()) {
-                log.info("以寻找到编号为【{}】的completableFuture，处理响应结果。", trpcResponse.getRequestId());
-            }
+            //if (log.isInfoEnabled()) {
+            //    log.info("以寻找到编号为【{}】的completableFuture，处理响应结果。", trpcResponse.getRequestId());
+            //}
         } else if (code == RespCode.SUCCESS_HEART_BEAT.getCode()) {
             completableFuture.complete(null);
             if (log.isInfoEnabled()) {

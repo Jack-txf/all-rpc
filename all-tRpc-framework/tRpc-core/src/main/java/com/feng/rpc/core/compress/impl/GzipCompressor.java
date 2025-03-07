@@ -27,9 +27,9 @@ public class GzipCompressor implements Compressor {
             gzipOutputStream.write(bytes);
             gzipOutputStream.finish();
             byte[] result = baos.toByteArray();
-            if(log.isInfoEnabled()){
-                log.info("对字节数组进行了压缩长度由【{}】压缩至【{}】.",bytes.length,result.length);
-            }
+            //if(log.isInfoEnabled()){
+            //    log.info("对字节数组进行了压缩长度由【{}】压缩至【{}】.",bytes.length,result.length);
+            //}
             return result;
         } catch (IOException e){
             log.error("对字节数组进行压缩时发生异常",e);
@@ -45,9 +45,9 @@ public class GzipCompressor implements Compressor {
             GZIPInputStream gzipInputStream = new GZIPInputStream(bais);
         ) {
             byte[] result = gzipInputStream.readAllBytes();
-            if(log.isInfoEnabled()){
-                log.info("对字节数组进行了解压缩长度由【{}】变为【{}】.",bytes.length,result.length);
-            }
+            //if(log.isInfoEnabled()){
+            //    log.info("对字节数组进行了解压缩长度由【{}】变为【{}】.",bytes.length,result.length);
+            //}
             return result;
         } catch (IOException e){
             log.error("对字节数组进行压缩时发生异常",e);
