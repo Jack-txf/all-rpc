@@ -9,6 +9,14 @@ import org.springframework.core.type.AnnotationMetadata;
 
 import java.util.Map;
 
+/**
+ * Spring 启动时，会扫描到主启动类类，发现它被 @EnableTrpc 注解标记。
+ * 由于 @EnableTrpc 注解中使用了 @Import(EnableTrpcImportRegistrar.class)，
+ * Spring 会调用 EnableTrpcImportRegistrar 的 registerBeanDefinitions 方法。
+ * 在调用时，Spring 会将 MyConfig 类的元数据（AnnotationMetadata）作为参数传入。
+ *
+ * 故在 registerBeanDefinitions 方法中，importingClassMetadata.getClassName() 返回的值是 "主启动类所在的包"。
+ */
 public class EnableTrpcImportRegistrar implements ImportBeanDefinitionRegistrar {
 
     // @Getter

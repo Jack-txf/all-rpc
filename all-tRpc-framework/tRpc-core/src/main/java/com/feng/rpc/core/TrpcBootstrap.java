@@ -13,10 +13,7 @@ import com.feng.rpc.core.protocol.TrpcRequest;
 import com.feng.rpc.core.service.ReferenceConfig;
 import com.feng.rpc.core.service.ServiceConfig;
 import io.netty.bootstrap.ServerBootstrap;
-import io.netty.channel.Channel;
-import io.netty.channel.ChannelFuture;
-import io.netty.channel.ChannelInitializer;
-import io.netty.channel.EventLoopGroup;
+import io.netty.channel.*;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
@@ -285,13 +282,26 @@ public class TrpcBootstrap {
                         }
                     });
             // 4.绑定端口
-            log.info("【服务端启动】 port: {}", configuration.getPort());
-            ChannelFuture channelFuture = bootstrap.bind(configuration.getPort()).sync();
+            log.info(" port: {}", configuration.getPort());
+            ChannelFuture channelFuture = bootstrap.bind(configuration.getPort());
+            // 添加监听器，异步处理绑定结果
+            channelFuture.addListener((ChannelFutureListener) future -> {
+                if (future.isSuccess()) {
+                    log.info("【服务端启动成功】: 端口：{}", configuration.getPort());
+                } else {
+                    log.error("服务器启动失败", future.cause());
+                    boss.shutdownGracefully();
+                    worker.shutdownGracefully();
+                }
+            });
             // 5.关闭
-            channelFuture.channel().closeFuture().sync();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        } finally {
+            channelFuture.channel().closeFuture().addListener((ChannelFutureListener) future -> {
+                log.info("服务器关闭");
+                boss.shutdownGracefully();
+                worker.shutdownGracefully();
+            });
+        } catch (Exception e) {
+            log.error("服务器启动失败", e);
             boss.shutdownGracefully();
             worker.shutdownGracefully();
         }

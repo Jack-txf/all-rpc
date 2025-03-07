@@ -13,6 +13,10 @@ import java.lang.annotation.*;
  * @Author: txf
  * @Date: 2025/3/4
  */
+
+/**
+ * 需要注意的是：ImportSelector、ImportBeanDefinitionRegistrar这两个接口都必须依赖于@Import一起使用，而@Import可以单独使用。
+ */
 @Documented
 @Target(value = ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
