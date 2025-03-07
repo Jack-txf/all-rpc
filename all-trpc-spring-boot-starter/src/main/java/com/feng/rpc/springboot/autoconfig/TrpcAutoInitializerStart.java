@@ -1,4 +1,4 @@
-package com.feng.rpc.boot.autoconfig;
+package com.feng.rpc.springboot.autoconfig;
 
 import com.feng.rpc.core.TrpcBootstrap;
 import jakarta.annotation.Resource;

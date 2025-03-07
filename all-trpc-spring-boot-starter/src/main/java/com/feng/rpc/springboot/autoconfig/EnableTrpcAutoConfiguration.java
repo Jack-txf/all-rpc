@@ -1,11 +1,11 @@
-package com.feng.rpc.boot.autoconfig;
+package com.feng.rpc.springboot.autoconfig;
 
-import com.feng.rpc.boot.config.TrpcConfigProperties;
 import com.feng.rpc.common.utils.IdGenerator;
 import com.feng.rpc.core.TrpcBootstrap;
 import com.feng.rpc.core.config.RpcConfiguration;
 import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
+import com.feng.rpc.springboot.config.TrpcConfigProperties;
 import jakarta.annotation.Resource;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
@@ -14,7 +14,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 
 /**
  * @Description: 扫描注解

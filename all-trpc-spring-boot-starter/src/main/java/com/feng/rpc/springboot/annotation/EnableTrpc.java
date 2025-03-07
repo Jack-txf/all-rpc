@@ -1,9 +1,11 @@
-package com.feng.rpc.boot.annotation;
+package com.feng.rpc.springboot.annotation;
 
-import com.feng.rpc.boot.autoconfig.EnableTrpcAutoConfiguration;
-import com.feng.rpc.boot.autoconfig.EnableTrpcImportRegistrar;
-import com.feng.rpc.boot.autoconfig.TrpcAutoInitializerStart;
+
+import com.feng.rpc.springboot.autoconfig.EnableTrpcAutoConfiguration;
+import com.feng.rpc.springboot.autoconfig.EnableTrpcImportRegistrar;
+import com.feng.rpc.springboot.autoconfig.TrpcAutoInitializerStart;
 import org.springframework.context.annotation.Import;
+
 import java.lang.annotation.*;
 
 /**

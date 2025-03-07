@@ -27,7 +27,7 @@ public class ConsumerApplication {
 
         UserService userService = reference.get();
         System.out.println("=======================================");
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 3; i++) {
             System.out.println("【rpc调用开始=============】");
             // 开始时间
             long start = System.currentTimeMillis();

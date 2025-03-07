@@ -30,8 +30,8 @@
         </dependency>
 
         <dependency>
-            <groupId>com.feng.rpc</groupId>
-            <artifactId>tRpc-spring-boot-starter</artifactId>
+            <groupId>com.feng.all</groupId>
+            <artifactId>all-trpc-spring-boot-starter</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
     </dependencies>

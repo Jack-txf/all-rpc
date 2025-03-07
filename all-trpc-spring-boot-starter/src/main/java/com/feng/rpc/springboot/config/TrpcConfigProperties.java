@@ -1,4 +1,4 @@
-package com.feng.rpc.boot.config;
+package com.feng.rpc.springboot.config;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

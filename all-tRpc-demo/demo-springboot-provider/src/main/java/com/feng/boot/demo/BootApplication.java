@@ -1,9 +1,8 @@
 package com.feng.boot.demo;
 
-import com.feng.rpc.boot.annotation.EnableTrpc;
-import com.feng.rpc.boot.autoconfig.EnableTrpcAutoConfiguration;
-import com.feng.rpc.boot.config.TrpcConfigProperties;
+
 import com.feng.rpc.core.TrpcBootstrap;
+import com.feng.rpc.springboot.annotation.EnableTrpc;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;

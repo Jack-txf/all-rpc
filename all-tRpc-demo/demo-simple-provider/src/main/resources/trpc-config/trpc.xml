@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE configuration SYSTEM "http://dtd.core.rpc.feng.com/dom4j-rpcxml.dtd">
 <configuration>
-    <port>8090</port>
+    <port>8091</port>
     <appName>all-trpc-dom4j</appName>
     <group>all-trpc-dom4j-group</group>
 

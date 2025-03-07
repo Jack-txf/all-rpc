@@ -1,14 +1,13 @@
-package com.feng.rpc.boot.autoconfig;
+package com.feng.rpc.springboot.autoconfig;
 
-import com.feng.rpc.boot.annotation.EnableTrpc;
+
+import com.feng.rpc.springboot.annotation.EnableTrpc;
 import lombok.Getter;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.context.annotation.ImportBeanDefinitionRegistrar;
 import org.springframework.core.type.AnnotationMetadata;
 
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 public class EnableTrpcImportRegistrar implements ImportBeanDefinitionRegistrar {
 
