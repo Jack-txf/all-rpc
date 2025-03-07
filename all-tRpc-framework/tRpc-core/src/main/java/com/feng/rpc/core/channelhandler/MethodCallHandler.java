@@ -3,6 +3,7 @@ package com.feng.rpc.core.channelhandler;
 import com.feng.rpc.core.TrpcBootstrap;
 import com.feng.rpc.core.enumeration.RequestType;
 import com.feng.rpc.core.enumeration.RespCode;
+import com.feng.rpc.core.protection.RateLimiter;
 import com.feng.rpc.core.protocol.RequestPayload;
 import com.feng.rpc.core.protocol.TrpcRequest;
 import com.feng.rpc.core.protocol.TrpcResponse;
@@ -14,6 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.net.SocketAddress;
+import java.util.Map;
 
 /**
  * @Description: 方法调用的handler
@@ -32,6 +35,17 @@ public class MethodCallHandler extends SimpleChannelInboundHandler<TrpcRequest> 
         trpcResponse.setSerializeType(trpcRequest.getSerializeType());
         // 2、 获得通道
         Channel channel = ctx.channel();
+
+        // 3、 限流
+        SocketAddress address = channel.remoteAddress();
+        Map<SocketAddress, RateLimiter> rateLimiterIpMap = TrpcBootstrap.getInstance().getConfiguration().getEveryIpRateLimiter();
+        RateLimiter limiter = rateLimiterIpMap.get(address);
+        if (limiter != null && !limiter.allowRequest()) {
+            // 如果限流了，则直接返回限流响应
+            trpcResponse.setCode(RespCode.RATE_LIMIT.getCode());
+            channel.writeAndFlush(trpcResponse);
+            return;
+        }
 
         // ①如果是心跳请求
         if (trpcRequest.getRequestType() == RequestType.HEART_BEAT.getId()) {

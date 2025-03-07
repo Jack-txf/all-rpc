@@ -5,6 +5,7 @@ import com.feng.rpc.core.discovery.RegistryConfig;
 import com.feng.rpc.core.enumeration.RequestType;
 import com.feng.rpc.core.loadbalancer.LoadBalancer;
 import com.feng.rpc.core.loadbalancer.impl.RoundRobinLoadBalancer;
+import com.feng.rpc.core.protection.RateLimiter;
 import com.feng.rpc.core.spi.SpiResolver;
 import com.feng.rpc.core.xml.Dom4jXmlResolver;
 import lombok.*;
@@ -45,7 +46,7 @@ public class RpcConfiguration {
     private LoadBalancer loadBalancer = new RoundRobinLoadBalancer();
 
     // 为每一个ip配置一个限流器
-    //private final Map<SocketAddress, RateLimiter> everyIpRateLimiter = new ConcurrentHashMap<>(16);
+    private final Map<SocketAddress, RateLimiter> everyIpRateLimiter = new ConcurrentHashMap<>(32);
     // 为每一个ip配置一个断路器，熔断
     //private final Map<SocketAddress, CircuitBreaker> everyIpCircuitBreaker = new ConcurrentHashMap<>(16);
 
