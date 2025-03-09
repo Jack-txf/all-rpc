@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicInteger;
  * 有一个桶，桶有一个容量，按照一定的速率往桶里面放令牌，请求过来，
  * 先去桶里面拿一个令牌，如果令牌数为0，则拿不到就拒绝，反之，令牌数-1，请求放行。
  */
-
 public class TokenBuketRateLimiter implements RateLimiter {
     private final int capacity; // 桶的容量
     private final int rate; // 速率 -- 每一秒放几个令牌

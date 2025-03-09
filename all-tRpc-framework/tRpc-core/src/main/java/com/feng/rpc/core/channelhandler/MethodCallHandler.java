@@ -4,6 +4,7 @@ import com.feng.rpc.core.TrpcBootstrap;
 import com.feng.rpc.core.enumeration.RequestType;
 import com.feng.rpc.core.enumeration.RespCode;
 import com.feng.rpc.core.protection.RateLimiter;
+import com.feng.rpc.core.protection.TokenBuketRateLimiter;
 import com.feng.rpc.core.protocol.RequestPayload;
 import com.feng.rpc.core.protocol.TrpcRequest;
 import com.feng.rpc.core.protocol.TrpcResponse;
@@ -45,6 +46,9 @@ public class MethodCallHandler extends SimpleChannelInboundHandler<TrpcRequest> 
             trpcResponse.setCode(RespCode.RATE_LIMIT.getCode());
             channel.writeAndFlush(trpcResponse);
             return;
+        } else if (limiter == null) {
+            limiter = new TokenBuketRateLimiter(10, 10);
+            rateLimiterIpMap.put(address, limiter);
         }
 
         // ①如果是心跳请求
