@@ -5,7 +5,7 @@
 
 ## 模块说明
 【common】 ----  实例接口  <br/>
-【proxy】 ----   代理详解相关内容-- 动态代理jdk，cglib  【结合文章：https://www.cnblogs.com/jackjavacpp/p/18582124】<br/>
+【proxy】 ----   代理详解相关内容-- 动态代理jdk，cglib  结合文章：https://www.cnblogs.com/jackjavacpp/p/18582124 <br/>
 【simple-consumer-static】  究极简易rpc--静态代理  <br/>
 【simple-provider-static】  究极简易rpc--静态代理  <br/>
 【all-tRpc-framework】 --- all-rpc框架源码核心  <br/>
